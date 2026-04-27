@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-geist-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-neutral-800;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-blue;
+  }
+}
+
+@layer components {
+  /* Section container utility */
+  .section-container {
+    @apply mx-auto max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Overline label (small caps-style label above headings) */
+  .label-overline {
+    @apply inline-flex items-center gap-2 text-label-lg font-semibold uppercase tracking-widest text-brand-blue;
+  }
+
+  /* Gradient text for hero */
+  .text-gradient {
+    background: linear-gradient(135deg, #0052CC 0%, #00A3BF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle grid background pattern */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(0, 82, 204, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 82, 204, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Animated fade-up classes with stagger delays */
+.fade-up-1 { animation: fadeUp 0.5s ease-out 0.1s both; }
+.fade-up-2 { animation: fadeUp 0.5s ease-out 0.2s both; }
+.fade-up-3 { animation: fadeUp 0.5s ease-out 0.3s both; }
+.fade-up-4 { animation: fadeUp 0.5s ease-out 0.4s both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* Marquee / ticker animation */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Number counter emphasis */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Smooth mobile menu transition */
+.mobile-menu-enter {
+  animation: slideDown 0.2s ease-out forwards;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
